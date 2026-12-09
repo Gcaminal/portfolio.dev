@@ -112,3 +112,4 @@ export const WISHLIST: WishlistItem[] = [
 		image: "/wishlist/historias-de-roma.png",
 	},
 ];
+	

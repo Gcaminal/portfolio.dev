@@ -12,11 +12,23 @@ const t = useTranslations(lang);
 const PROJECTS = {
     es: [
         {
+            title: 'Rutas de montaña',
+            description: 'Base de datos relacional en SQLite que cataloga rutas de montaña y la actividad de los senderistas: 12 tablas (7 entidades y 5 tablas de relación muchos a muchos), restricciones de integridad, índices y vistas. Incluye diagrama ER, documento de diseño y vídeo de demostración. Proyecto final de CS50 SQL.',
+            link: '',
+            GitHub: 'https://github.com/Gcaminal/CS50-SQL-final-project',
+            image: '/projects/hiking-routes-banner.png',
+            // Wide banner: show it whole instead of cropping it to the box
+            full: true,
+            tags: ['SQL', 'SQLite']
+        },
+        {
             title: 'Canon',
             description: 'Un guardián de continuidad narrativa impulsado por IA que ayuda a escritores, estudios de videojuegos y equipos de marca a mantener la coherencia en proyectos creativos largos, comprobando cada nuevo borrador contra el canon ya establecido.',
             link: '',
             GitHub: 'https://github.com/Gcaminal/Canon',
             image: '/projects/canon-banner.png',
+            // Wide banner: show it whole instead of cropping it to the box
+            full: true,
             tags: ['Python', 'AI']
         },
         {
@@ -30,11 +42,23 @@ const PROJECTS = {
     ],
     en: [
         {
+            title: 'Hiking Routes',
+            description: 'A relational SQLite database cataloguing mountain routes and hikers\' activity: 12 tables (7 entities and 5 many-to-many junction tables), integrity constraints, indexes and views. Includes an ER diagram, a design document and a video demo. CS50 SQL final project.',
+            link: '',
+            GitHub: 'https://github.com/Gcaminal/CS50-SQL-final-project',
+            image: '/projects/hiking-routes-banner.png',
+            // Wide banner: show it whole instead of cropping it to the box
+            full: true,
+            tags: ['SQL', 'SQLite']
+        },
+        {
             title: 'Canon',
             description: 'An AI-powered narrative continuity guardian that helps writers, game studios and brand teams stay consistent across long creative projects by checking every new draft against the established canon.',
             link: '',
             GitHub: 'https://github.com/Gcaminal/Canon',
             image: '/projects/canon-banner.png',
+            // Wide banner: show it whole instead of cropping it to the box
+            full: true,
             tags: ['Python', 'AI']
         },
         {
@@ -51,13 +75,24 @@ const PROJECTS = {
 
 <div class="flex flex-col gap-y-16">
   {
-    PROJECTS[lang].map(({ image, title, description, tags, GitHub }) => (
+    PROJECTS[lang].map(({ image, title, description, tags, GitHub, full }) => (
       <article class="flex flex-col space-x-0 space-y-6 group md:flex-row md:space-x-10 md:space-y-0">
         <div class="w-full md:w-3/5">
           <div class="relative flex flex-col items-center col-span-6 row-span-5 gap-8 transition-all duration-500 ease-in-out transform shadow-xl overflow-clip rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-[0_20px_60px_-10px_rgba(255,255,255,0.1)] lg:border lg:border-gray-800 lg:hover:border-white/30 lg:hover:bg-gray-800/50 h-48 md:h-56">
+            {/* Same box for every project. A wide banner is shown whole (contain) over a
+                blurred copy of itself that fills the empty bands */}
+            {full && (
+                <img
+                    src={image}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    class="absolute inset-0 size-full object-cover scale-110 blur-xl"
+                />
+            )}
             <img
                 alt={title}
-                class="object-cover object-center w-full h-full transition duration-500 md:group-hover:scale-105"
+                class:list={["relative w-full h-full object-center transition duration-500 group-hover:scale-105 motion-reduce:transform-none", full ? "object-contain" : "object-cover"]}
                 loading="lazy"
                 src={image}
             />
