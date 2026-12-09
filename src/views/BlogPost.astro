@@ -1,0 +1,122 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import SectionContainer from "../components/SectionContainer.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { localePath, useTranslations, type Lang } from "../i18n/ui";
+import { longDate } from "../data/blog";
+
+interface Props {
+	lang: Lang;
+	post: CollectionEntry<"blog">;
+}
+
+const { lang, post } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await render(post);
+---
+
+<Layout
+	title={`${post.data.title} - Gerard Caminal`}
+	lang={lang}
+	description={post.data.description ?? post.data.title}
+	path={`personal/blog/${post.id}/`}
+	variant="blog"
+>
+	<main>
+		<SectionContainer class="pt-32 lg:pt-44">
+			<Breadcrumb
+				items={[
+					{ label: t("breadcrumb.home"), href: localePath(lang, "/") },
+					{ label: t("section.beyond"), href: localePath(lang, "/personal/") },
+					{ label: t("personal.blog"), href: localePath(lang, "/personal/blog/") },
+				]}
+			/>
+			<article>
+				<header class="pt-6 pb-10">
+					<h1 class="text-white text-3xl md:text-4xl font-bold text-balance">{post.data.title}</h1>
+					<time class="mt-3 block text-sm opacity-70" datetime={post.data.date.toISOString().slice(0, 10)}>
+						{longDate(post.data.date, lang)}
+					</time>
+				</header>
+				<div class="prose">
+					<Content />
+				</div>
+			</article>
+		</SectionContainer>
+	</main>
+</Layout>
+
+<style>
+	/* Styles for the Markdown content of the post */
+	.prose {
+		max-width: 680px;
+		font-size: 1.0625rem;
+		line-height: 1.75;
+		color: #3b3631;
+	}
+	.prose :global(> * + *) {
+		margin-top: 1.25em;
+	}
+	.prose :global(h2) {
+		margin-top: 2.25em;
+		font-size: 1.4rem;
+		font-weight: 700;
+		color: #1c1a17;
+	}
+	.prose :global(h3) {
+		margin-top: 1.75em;
+		font-size: 1.15rem;
+		font-weight: 700;
+		color: #1c1a17;
+	}
+	.prose :global(a) {
+		color: #0000ee;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.prose :global(strong) {
+		color: #1c1a17;
+	}
+	.prose :global(ul) {
+		list-style: disc;
+		padding-left: 1.4em;
+	}
+	.prose :global(ol) {
+		list-style: decimal;
+		padding-left: 1.4em;
+	}
+	.prose :global(li + li) {
+		margin-top: 0.4em;
+	}
+	.prose :global(blockquote) {
+		border-left: 3px solid #d9d1c5;
+		padding-left: 1em;
+		color: #6b645b;
+		font-style: italic;
+	}
+	.prose :global(code) {
+		font-family: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace;
+		font-size: 0.875em;
+		background: #eee8df;
+		border-radius: 4px;
+		padding: 0.1em 0.35em;
+	}
+	.prose :global(pre) {
+		overflow-x: auto;
+		border-radius: 8px;
+		padding: 1em 1.2em;
+		font-size: 0.875rem;
+	}
+	.prose :global(pre code) {
+		background: none;
+		padding: 0;
+	}
+	.prose :global(img) {
+		border-radius: 8px;
+	}
+	.prose :global(hr) {
+		border-color: #e7e1d8;
+	}
+</style>

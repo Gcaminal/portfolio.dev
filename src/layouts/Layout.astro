@@ -12,14 +12,16 @@ interface Props {
 	description?: string
 	/** Path after the language prefix, e.g. "personal/wishlist/" */
 	path?: string
+	/** "blog": cream paper look in Aptos, same in light and dark mode (see global.css) */
+	variant?: "blog"
 }
 
-const { title, lang, description, path = "" } = Astro.props;
+const { title, lang, description, path = "", variant } = Astro.props;
 const t = useTranslations(lang);
 ---
 
 <!doctype html>
-<html lang={lang} data-theme="dark">
+<html lang={lang} data-theme="dark" class={variant}>
   <head>
     <Head lang={lang} title={title} description={description ?? t("meta.description")} path={path} />
   </head>

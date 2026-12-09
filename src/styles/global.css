@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Theme chosen with the header switch (data-theme on <html>), not the OS setting */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark (&:where([data-theme="dark"]:not(.blog), [data-theme="dark"]:not(.blog) *));
 
 /* Dark theme (default) */
 :root {
@@ -23,4 +23,28 @@
 	--color-gray-300: #4b5563;
 	--color-gray-800: #e5e7eb;
 	color: #4b5563;
+}
+
+/* Blog pages: always cream paper with dark ink, in Aptos (Windows/Office font; other
+   devices fall back to their system font). The light/dark switch is hidden there.
+   Same specificity as the light theme rule above, so being later makes it win. */
+:root.blog {
+	color-scheme: light;
+	--page-bg: #f8f5f0;
+	--fg: #1c1a17;
+	--shadow: rgb(0 0 0 / 0.12);
+	--color-white: #1c1a17;
+	--color-gray-300: #4a4540;
+	--color-gray-800: #e7e1d8;
+	color: #4a4540;
+	font-family: Aptos, "Aptos Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+/* Minimal header on the blog: only the photo (link to home) */
+:root.blog .bg-dark,
+:root.blog .bg-light,
+:root.blog #theme-toggle,
+:root.blog #site-nav,
+:root.blog #menu-toggle,
+:root.blog .lang-switch {
+	display: none;
 }

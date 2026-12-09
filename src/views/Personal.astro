@@ -5,6 +5,7 @@ import Breadcrumb from "../components/Breadcrumb.astro";
 import { localePath, useTranslations, type Lang } from "../i18n/ui";
 import { WISHLIST } from "../data/wishlist";
 import { GALLERY } from "../data/gallery";
+import { getPosts } from "../data/blog";
 
 
 interface Props {
@@ -15,6 +16,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const base = localePath(lang, "/personal/");
 
+const postCount = (await getPosts()).length;
 const wanted = WISHLIST.filter((i) => !i.owned).length;
 const cards = [
 	{
@@ -28,6 +30,14 @@ const cards = [
 		title: t("personal.gallery"),
 		text: t("personal.galleryText"),
 		meta: `${GALLERY.length} ${GALLERY.length === 1 ? t("wishlist.thing") : t("wishlist.things")}`,
+	},
+	{
+		href: `${base}blog/`,
+		title: t("personal.blog"),
+		text: t("personal.blogText"),
+		meta: `${postCount} ${postCount === 1 ? t("blog.post") : t("blog.posts")}`,
+		// Full-width rectangle under Wishlist and Gallery
+		wide: true,
 	},
 ];
 ---
@@ -55,7 +65,7 @@ const cards = [
 
 			<ul class="grid gap-4 sm:grid-cols-2 mt-12">
 				{cards.map((card) => (
-					<li>
+					<li class:list={{ "sm:col-span-2": card.wide }}>
 						<a
 							href={card.href}
 							class="group flex h-full flex-col rounded-xl border border-white/10 bg-white/5 p-6 transition hover:border-white/30 hover:bg-white/10 md:hover:-translate-y-1 motion-reduce:transform-none"

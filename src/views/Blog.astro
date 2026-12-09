@@ -1,0 +1,116 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SectionContainer from "../components/SectionContainer.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { localePath, useTranslations, type Lang } from "../i18n/ui";
+import { getPosts, shortDate } from "../data/blog";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const base = localePath(lang, "/personal/blog/");
+
+// Newest first, grouped by year
+const posts = await getPosts();
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+---
+
+<Layout
+	title={t("blog.metaTitle")}
+	lang={lang}
+	description={t("blog.intro")}
+	path="personal/blog/"
+	variant="blog"
+>
+	<main>
+		<SectionContainer class="pt-32 lg:pt-44">
+			<Breadcrumb
+				items={[
+					{ label: t("breadcrumb.home"), href: localePath(lang, "/") },
+					{ label: t("section.beyond"), href: localePath(lang, "/personal/") },
+					{ label: t("personal.blog") },
+				]}
+			/>
+			<h1 class="text-white text-3xl md:text-4xl lg:text-5xl font-bold pt-6 pb-6 lg:pb-8">
+				{t("blog.title")}
+			</h1>
+			<p class="text-base lg:text-lg max-w-[700px] text-pretty">{t("blog.intro")}</p>
+
+			<div class="mt-14 border-t border-gray-800 pt-10">
+				{posts.length === 0 && <p class="opacity-70">{t("blog.empty")}</p>}
+
+				{years.map((year) => (
+					<section class="year">
+						<h2 class="text-lg font-bold text-white">{year}</h2>
+						<ul>
+							{posts
+								.filter((p) => p.data.date.getUTCFullYear() === year)
+								.map((post) => (
+									<li>
+										<time datetime={post.data.date.toISOString().slice(0, 10)}>
+											{shortDate(post.data.date, lang)}
+										</time>
+										<span aria-hidden="true" class="sep">·</span>
+										<a href={`${base}${post.id}/`}>{post.data.title}</a>
+										{post.data.draft && <span class="draft">{t("blog.draft")}</span>}
+									</li>
+								))}
+						</ul>
+					</section>
+				))}
+			</div>
+		</SectionContainer>
+	</main>
+</Layout>
+
+<style>
+	.year + .year {
+		margin-top: 2.5rem;
+	}
+	ul {
+		margin-top: 0.75rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+	}
+	li {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		line-height: 1.5;
+	}
+	time {
+		flex-shrink: 0;
+		font-family: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace;
+		font-size: 0.875rem;
+		color: #8a837a;
+	}
+	.sep {
+		color: #b5aea4;
+	}
+	/* Classic link blue, like a plain HTML blog */
+	a {
+		color: #0000ee;
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-underline-offset: 3px;
+		transition: text-decoration-color 150ms;
+	}
+	a:hover {
+		text-decoration-color: currentColor;
+	}
+	a:focus-visible {
+		outline: 2px solid #0000ee;
+		outline-offset: 2px;
+		border-radius: 2px;
+	}
+	.draft {
+		font-size: 0.7rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: #a0592a;
+	}
+</style>
