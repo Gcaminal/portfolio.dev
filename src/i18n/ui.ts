@@ -10,7 +10,7 @@ export const langs = Object.keys(languages) as Lang[];
 export const ui = {
 	es: {
 		"meta.description":
-			"Consultor tecnológico en Deloitte y estudiante de Máster en Data Science.",
+			"Graduado en Empresa y Tecnología, ex consultor tecnológico en Deloitte y estudiante de Máster en Data Science.",
 		"meta.locale": "es_ES",
 		"nav.home": "Inicio",
 		"nav.experience": "Experiencia",
@@ -82,7 +82,7 @@ export const ui = {
 	},
 	en: {
 		"meta.description":
-			"Technology consultant at Deloitte and Master's student in Data Science.",
+			"Business and Technology graduate, former technology consultant at Deloitte and Master's student in Data Science.",
 		"meta.locale": "en_US",
 		"nav.home": "Home",
 		"nav.experience": "Experience",
