@@ -111,5 +111,13 @@ export const WISHLIST: WishlistItem[] = [
 		price: 19,
 		image: "/wishlist/historias-de-roma.png",
 	},
+	{
+		name: "Los hermanos Karamázov",
+		brand: "Fiódor M. Dostoievski",
+		category: "books",
+		url: "https://www.amazon.es/dp/8491050051",
+		price: 14.2,
+		image: "/wishlist/los-hermanos-karamazov.jpg",
+	},
 ];
 	
